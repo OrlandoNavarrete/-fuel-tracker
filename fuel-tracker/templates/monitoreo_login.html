@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoreo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="ticket">
+  <header class="ticket__head">
+    <div class="ticket__mark">🔒</div>
+    <div>
+      <p class="eyebrow">Control de flotilla</p>
+      <h1>Monitoreo</h1>
+    </div>
+  </header>
+
+  <p class="lede">Escribe tu usuario y código de acceso para ver los registros capturados.</p>
+
+  <form method="post" class="login-form">
+    <div class="field">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" name="usuario" placeholder="ej. monitoreo" autocomplete="off" autofocus required>
+    </div>
+    <div class="field">
+      <label for="codigo">Código de acceso</label>
+      <input type="password" inputmode="numeric" id="codigo" name="codigo" placeholder="••••" required>
+    </div>
+    {% if error %}
+      <p class="msg is-error">{{ error }}</p>
+    {% endif %}
+    <button type="submit" class="btn-submit">Entrar</button>
+  </form>
+
+  <footer class="foot">
+    <a href="{{ url_for('index') }}">← Volver al formulario</a>
+  </footer>
+</div>
+</body>
+</html>

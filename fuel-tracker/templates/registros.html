@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoreo · Carga de Combustible</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="table-wrap">
+  <div class="toolbar">
+    <div>
+      <p class="eyebrow">Control de flotilla · {{ usuario }}</p>
+      <h1>Monitoreo</h1>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <a href="/api/cargas/export.csv">Descargar CSV ↓</a>
+      <a href="{{ url_for('registros_salir') }}" style="background:transparent; border:1px solid var(--line); color:var(--text);">Salir</a>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th>ID Mov.</th>
+          <th>Fecha</th>
+          <th>Operador</th>
+          <th>No. Económico</th>
+          <th>Placas</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Año</th>
+          <th>CEDIS</th>
+          <th>Estado</th>
+          <th>Combustible</th>
+          <th>Tipo de unidad</th>
+          <th>Km ant.</th>
+          <th>Km act.</th>
+          <th>Km rec.</th>
+          <th>Litros</th>
+          <th>Rend. km/l</th>
+          <th>Importe</th>
+          <th>Tanque lleno</th>
+          <th>Folio</th>
+          <th>Estatus</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:14px;"><a href="/" style="color:var(--muted); font-size:13px;">← Volver al formulario</a></p>
+</div>
+
+<script>
+fetch("/api/cargas")
+  .then(r => r.json())
+  .then(rows => {
+    const tbody = document.getElementById("tbody");
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="21" style="color:var(--muted)">Aún no hay registros capturados.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.id_movimiento}</td>
+        <td>${r.fecha}</td>
+        <td>${r.operador}</td>
+        <td>${r.no_economico}</td>
+        <td>${r.placas || ""}</td>
+        <td>${r.marca || ""}</td>
+        <td>${r.modelo || ""}</td>
+        <td>${r.anio || ""}</td>
+        <td>${r.cedis || ""}</td>
+        <td>${r.estado || ""}</td>
+        <td>${r.combustible || ""}</td>
+        <td>${r.tipo_unidad || ""}</td>
+        <td>${r.km_anterior ?? "—"}</td>
+        <td>${r.km_actual}</td>
+        <td>${r.km_recorridos ?? "—"}</td>
+        <td>${r.litros}</td>
+        <td>${r.rendimiento_kml ?? "—"}</td>
+        <td>${r.importe ?? "—"}</td>
+        <td>${r.tanque_lleno}</td>
+        <td>${r.folio_ticket || ""}</td>
+        <td>${tag(r.estatus_captura)}</td>
+      </tr>
+    `).join("");
+  });
+
+function tag(estatus) {
+  const cls = estatus === "OK" ? "ok" : estatus === "PRIMERA CARGA" ? "info" : "warn";
+  return `<span class="tag ${cls}">${estatus}</span>`;
+}
+</script>
+</body>
+</html>

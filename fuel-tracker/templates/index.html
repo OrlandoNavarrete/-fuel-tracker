@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carga de Combustible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="ticket">
+
+  <header class="ticket__head">
+    <div class="ticket__mark">⛽</div>
+    <div>
+      <p class="eyebrow">Control de flotilla</p>
+      <h1>Registro de carga de combustible</h1>
+    </div>
+  </header>
+
+  <p class="lede">
+    Cada vez que cargues combustible, captura aquí los datos del tanqueo.
+    Con esta información sabemos cuánto rinde cada unidad y cuidamos el
+    presupuesto de combustible. Tómate un minuto en llenarlo bien.
+  </p>
+
+  <form id="form-carga" novalidate>
+
+    <div class="field">
+      <label for="operador">Tu nombre</label>
+      <input type="text" id="operador" name="operador" placeholder="Nombre del operador" required>
+    </div>
+
+    <div class="field">
+      <label for="fecha">1. Fecha de carga</label>
+      <input type="date" id="fecha" name="fecha" required>
+    </div>
+
+    <div class="field">
+      <label for="unidad-buscar">2. No. Económico de la unidad</label>
+      <div class="combo" id="combo-unidad">
+        <input type="text" id="unidad-buscar" autocomplete="off" placeholder="Empieza a escribir... ej. PUES" required>
+        <input type="hidden" id="unidad-id" name="unidad_id">
+        <ul class="combo__list" id="combo-list" hidden></ul>
+      </div>
+      <p class="hint" id="unidad-confirmada"></p>
+    </div>
+
+    <div class="field">
+      <label for="km_actual">3. Kilometraje actual</label>
+      <input type="number" inputmode="numeric" id="km_actual" name="km_actual" placeholder="Solo número" min="0" step="1" required>
+    </div>
+
+    <div class="field">
+      <label for="litros">4. Litros cargados</label>
+      <input type="number" inputmode="decimal" id="litros" name="litros" placeholder="Solo número" min="0" step="0.01" required>
+    </div>
+
+    <div class="field">
+      <label for="importe">5. Importe de la carga ($ pesos)</label>
+      <input type="number" inputmode="decimal" id="importe" name="importe" placeholder="0.00" min="0" step="0.01">
+    </div>
+
+    <div class="field">
+      <label>6. ¿Tanque lleno?</label>
+      <div class="radio-group">
+        <label class="radio"><input type="radio" name="tanque_lleno" value="si" required> <span>Sí</span></label>
+        <label class="radio"><input type="radio" name="tanque_lleno" value="no"> <span>No</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="folio_ticket">7. Folio de ticket</label>
+      <input type="text" id="folio_ticket" name="folio_ticket" placeholder="Folio de la gasolinera">
+    </div>
+
+    <button type="submit" class="btn-submit">Registrar carga</button>
+
+    <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="result" id="result-panel" hidden>
+    <div class="gauge" id="gauge">
+      <span class="gauge__value" id="gauge-value">—</span>
+      <span class="gauge__unit">km/l</span>
+    </div>
+    <p id="result-text"></p>
+    <button type="button" class="btn-secondary" id="btn-otra">Registrar otra carga</button>
+  </div>
+
+  <footer class="foot">
+    <a href="{{ url_for('registros') }}">Monitoreo →</a>
+  </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
